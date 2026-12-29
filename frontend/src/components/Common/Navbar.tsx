@@ -56,7 +56,7 @@ const Navbar: React.FC = () => {
         </NavLink>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginLeft: 'auto' }}>
+      <div className="nav-account">
         {user && (
           <div
             className="user-profile-pill"
@@ -89,7 +89,7 @@ const Navbar: React.FC = () => {
             >
               {getInitials(user.fullName, user.email)}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, textAlign: 'left' }}>
+            <div className="nav-account-details" style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, textAlign: 'left' }}>
               <span style={{ fontSize: '12px', fontWeight: 600, color: '#ffffff', letterSpacing: '-0.2px' }}>
                 {user.fullName || user.email?.split('@')[0] || 'Candidate'}
               </span>
@@ -111,6 +111,7 @@ const Navbar: React.FC = () => {
                 gap: '3px',
                 marginLeft: '4px',
               }}
+              className="nav-online"
               title="Active User Session"
             >
               <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#22c55e', display: 'inline-block' }}></span>
@@ -118,7 +119,7 @@ const Navbar: React.FC = () => {
             </span>
           </div>
         )}
-        <button className="btn-logout" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <button className="btn-logout" aria-label="Logout" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           <LogOut size={14} />
           <span>Logout</span>
         </button>
