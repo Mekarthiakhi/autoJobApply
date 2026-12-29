@@ -334,7 +334,7 @@ export const JobsTable: React.FC = () => {
 
   return (
     <div className="fade-in">
-      <div style={{ display: 'flex', gap: '4px', padding: '0 32px', background: '#0D0E1A', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+      <div className="tabs jobs-tabs">
         <div className={`tab ${activeTab === 'profile' ? 'active' : ''}`} onClick={() => setActiveTab('profile')}>
           🎯 Based on My Profile
         </div>
@@ -884,7 +884,7 @@ export const JobsTable: React.FC = () => {
                   transition: 'all 0.15s ease',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', paddingRight: '8px' }}>
+                <div className="job-select" style={{ display: 'flex', alignItems: 'center', paddingRight: '8px' }}>
                   <input
                     type="checkbox"
                     checked={isSelected}
@@ -990,7 +990,7 @@ export const JobsTable: React.FC = () => {
                   </div>
                   <div className="score-num" style={score >= 90 ? { color: '#4ADE80' } : {}}>{hasScore ? `${score}%` : '—'}</div>
                 </div>
-                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                <div className="job-actions" style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <div className={`match-pill ${getMatchClass(job.match_score)}`}>{getMatchLabel(job.match_score)}</div>
                   {job.apply_url && job.apply_url.startsWith('http') && (
                     <a

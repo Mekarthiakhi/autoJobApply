@@ -17,11 +17,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Persistent Floating "How It Works Guide" Button (Floats with screen) */}
       <div
+        className="floating-guide"
         style={{
           position: 'fixed',
           bottom: '24px',
           right: '24px',
-          zIndex: 9000,
+          zIndex: 40,
         }}
       >
         <button
@@ -53,6 +54,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             e.currentTarget.style.borderColor = 'rgba(99, 102, 241, 0.55)';
             e.currentTarget.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.35)';
           }}
+          aria-label="How AutoJobApply works: guide and FAQs"
           title="Click to view How AutoJobApply Works guide & FAQs"
         >
           <span
@@ -69,8 +71,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           >
             <Sparkles size={14} color="#ffffff" />
           </span>
-          <span>How It Works?</span>
+          <span className="floating-guide-label">How It Works?</span>
           <span
+            className="floating-guide-label"
             style={{
               fontSize: '10px',
               fontWeight: 700,
